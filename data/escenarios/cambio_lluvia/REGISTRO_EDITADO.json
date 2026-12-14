@@ -1,0 +1,11 @@
+{
+  "archivo": "openmeteo_EC_MTA.json",
+  "localidad": "Manta",
+  "localidad_id": "EC_MTA",
+  "timestamp": "2026-11-20T00:00",
+  "campo": "hourly.precipitation",
+  "valor_original_mm": 0.7,
+  "valor_modificado_mm": 43.4,
+  "suma_24h_original_mm": 32.3,
+  "suma_24h_esperada_mm": 75.0
+}

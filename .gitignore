@@ -1,0 +1,32 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+
+# Modelos y artefactos pesados
+*.joblib
+*.pkl
+*.pickle
+*.h5
+*.pt
+*.pth
+
+# Datos locales y temporales
+data/originales/
+data/procesados/
+
+
+data/modelos/
+data/dataset_entrenamiento.csv
+
+
+# Archivos de respaldo
+*.antes-mejoras
+*.respaldo*
+

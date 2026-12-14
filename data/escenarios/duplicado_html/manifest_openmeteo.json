@@ -1,0 +1,14 @@
+{
+ "EC_GYE": "https://api.open-meteo.com/v1/forecast?latitude=-2.17&longitude=-79.9224&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_DUR": "https://api.open-meteo.com/v1/forecast?latitude=-2.171&longitude=-79.831&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_QUI": "https://api.open-meteo.com/v1/forecast?latitude=-0.1807&longitude=-78.4678&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_CUE": "https://api.open-meteo.com/v1/forecast?latitude=-2.9001&longitude=-79.0059&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_MTA": "https://api.open-meteo.com/v1/forecast?latitude=-0.9677&longitude=-80.7089&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_ESM": "https://api.open-meteo.com/v1/forecast?latitude=0.9592&longitude=-79.6539&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_STO": "https://api.open-meteo.com/v1/forecast?latitude=-0.2522&longitude=-79.1754&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_TEN": "https://api.open-meteo.com/v1/forecast?latitude=-0.9938&longitude=-77.8129&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_COC": "https://api.open-meteo.com/v1/forecast?latitude=-0.4625&longitude=-76.9872&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_SCR": "https://api.open-meteo.com/v1/forecast?latitude=-0.9017&longitude=-89.6102&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_MCH": "https://api.open-meteo.com/v1/forecast?latitude=-3.2581&longitude=-79.9554&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil",
+ "EC_LOJ": "https://api.open-meteo.com/v1/forecast?latitude=-3.9931&longitude=-79.2042&hourly=precipitation%2Cprecipitation_probability&forecast_days=2&timezone=America%2FGuayaquil"
+}

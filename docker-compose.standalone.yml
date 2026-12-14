@@ -1,0 +1,73 @@
+services:
+  bi_db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: etl_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-etl_password_local}
+      POSTGRES_DB: etl_lluvias
+    ports:
+      - "5434:5432"
+    volumes:
+      - bi_postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/datos.sql:/docker-entrypoint-initdb.d/02-datos.sql:ro
+      - ./database/03_historico.sql:/docker-entrypoint-initdb.d/03-historico.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etl_user -d etl_lluvias"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - bi_network
+
+  bi_backend:
+    build: ./app/backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://etl_user:${POSTGRES_PASSWORD:-etl_password_local}@bi_db:5432/etl_lluvias
+      CORS_ORIGINS: http://localhost:8082,http://127.0.0.1:8082
+      MODEL_PATH: /app/models/precipitacion_24h.joblib
+      MODEL_METRICS_PATH: /app/models/metrics.json
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./data/modelos:/app/models:ro
+    depends_on:
+      bi_db:
+        condition: service_healthy
+    networks:
+      - bi_network
+
+  scraper:
+    build:
+      context: .
+      dockerfile: scraping/Dockerfile
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://etl_user:${POSTGRES_PASSWORD:-etl_password_local}@bi_db:5432/etl_lluvias
+      INAMHI_URLS: ${INAMHI_URLS:-https://www.inamhi.gob.ec/}
+    depends_on:
+      bi_db:
+        condition: service_healthy
+    volumes:
+      - ./data:/workspace/data
+    networks:
+      - bi_network
+
+  bi_frontend:
+    build: ./app/frontend
+    restart: unless-stopped
+    ports:
+      - "8082:80"
+    depends_on:
+      - bi_backend
+    networks:
+      - bi_network
+
+volumes:
+  bi_postgres_data:
+
+networks:
+  bi_network:
+    driver: bridge

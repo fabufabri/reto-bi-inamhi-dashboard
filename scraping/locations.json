@@ -1,0 +1,14 @@
+[
+ {"id":"EC_GYE","name":"Guayaquil","province":"Guayas","latitude":-2.170998,"longitude":-79.922359},
+ {"id":"EC_DUR","name":"Duran","province":"Guayas","latitude":-2.165,"longitude":-79.833},
+ {"id":"EC_CUE","name":"Cuenca","province":"Azuay","latitude":-2.90055,"longitude":-79.00453},
+ {"id":"EC_MTA","name":"Manta","province":"Manabi","latitude":-0.96765,"longitude":-80.70891},
+ {"id":"EC_QUI","name":"Quito","province":"Pichincha","latitude":-0.180653,"longitude":-78.467834},
+ {"id":"EC_STO","name":"Santo Domingo","province":"Santo Domingo de los Tsachilas","latitude":-0.252188,"longitude":-79.187938},
+ {"id":"EC_LOJ","name":"Loja","province":"Loja","latitude":-3.99313,"longitude":-79.20422},
+ {"id":"EC_ESM","name":"Esmeraldas","province":"Esmeraldas","latitude":0.96818,"longitude":-79.65172},
+ {"id":"EC_MCH","name":"Machala","province":"El Oro","latitude":-3.25811,"longitude":-79.95539},
+ {"id":"EC_TEN","name":"Tena","province":"Napo","latitude":-0.9938,"longitude":-77.81286},
+ {"id":"EC_SCR","name":"Santa Cruz","province":"Galapagos","latitude":-0.7397,"longitude":-90.3138},
+ {"id":"EC_COC","name":"Coca","province":"Orellana","latitude":-0.4625,"longitude":-76.9872}
+]

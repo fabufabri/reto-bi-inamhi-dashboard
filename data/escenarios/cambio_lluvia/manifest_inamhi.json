@@ -1,0 +1,26 @@
+[
+  {
+    "seccion": "alertas",
+    "pagina": 1,
+    "url": "https://servicios.inamhi.gob.ec/alertas/",
+    "archivo": "inamhi_alertas_p1.html",
+    "origen_url": "descubierta desde la página inicial",
+    "bytes": 464591
+  },
+  {
+    "seccion": "pronostico",
+    "pagina": 1,
+    "url": "https://servicios.inamhi.gob.ec/pronostico/",
+    "archivo": "inamhi_pronostico_p1.html",
+    "origen_url": "descubierta desde la página inicial",
+    "bytes": 530288
+  },
+  {
+    "seccion": "boletines",
+    "pagina": 1,
+    "url": "https://servicios.inamhi.gob.ec/boletines/",
+    "archivo": "inamhi_boletines_p1.html",
+    "origen_url": "descubierta desde la página inicial",
+    "bytes": 444843
+  }
+]

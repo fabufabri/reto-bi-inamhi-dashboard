@@ -1,0 +1,32 @@
+INAMHI BI - MEJORAS DE FILTROS
+
+Este paquete contiene únicamente 3 archivos modificados:
+- app/backend/main.py
+- app/frontend/src/main.jsx
+- app/frontend/src/style.css
+
+No reemplaza la base de datos, los datos, el ETL, los modelos ni el resto del proyecto.
+
+INSTALACIÓN EN WINDOWS POWERSHELL
+1. Abre PowerShell en la carpeta raíz reto-bi-inamhi-main.
+2. Haz una copia de seguridad:
+   Copy-Item .\app\backend\main.py .\app\backend\main.py.antes-mejoras
+   Copy-Item .\app\frontend\src\main.jsx .\app\frontend\src\main.jsx.antes-mejoras
+   Copy-Item .\app\frontend\src\style.css .\app\frontend\src\style.css.antes-mejoras
+3. Extrae este ZIP dentro de la carpeta raíz del proyecto, conservando las carpetas app\... y aceptando reemplazar esos tres archivos.
+4. Reconstruye backend y frontend sin eliminar volúmenes:
+   docker compose -f docker-compose.standalone.yml up --build -d bi_backend bi_frontend
+5. Comprueba:
+   http://localhost:8002/api/filters?escenario=BASE&provincia=Guayas&clasificacion=ALTA
+   http://localhost:8082
+
+CAMBIOS
+- El selector Localidad ahora se filtra por escenario, provincia y clasificación.
+- Se muestra el número de localidades que coinciden y los criterios activos.
+- Si no hay coincidencias, aparece una explicación y un botón para restablecer filtros.
+- Al cambiar provincia o clasificación se limpia la localidad anterior para evitar combinaciones obsoletas.
+
+NOTAS
+- No se modificaron registros ni volúmenes de PostgreSQL.
+- La codificación de nombres devueltos por la base de datos debe verificarse en el navegador y en PostgreSQL antes de corregir datos; la salida de PowerShell puede mostrar caracteres alterados por la página de códigos de la terminal. No se transformaron nombres para evitar corromperlos.
+- El backend se validó con py_compile. El build de Vite no pudo ejecutarse en este entorno porque las dependencias npm del proyecto no están instaladas; el Dockerfile las instala durante la reconstrucción en tu equipo.

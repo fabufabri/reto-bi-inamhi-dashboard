@@ -1,0 +1,29 @@
+
+services:
+  bi_backend:
+    build: ./app/backend
+    container_name: etl_lluvias_bi_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://etl_user:${POSTGRES_PASSWORD:-etl_password_local}@etl_lluvias_db:5432/etl_lluvias
+      CORS_ORIGINS: http://localhost:8081
+    ports:
+      - "8001:8000"
+    networks:
+      - etl_network
+
+  bi_frontend:
+    build: ./app/frontend
+    container_name: etl_lluvias_bi_web
+    restart: unless-stopped
+    depends_on:
+      - bi_backend
+    ports:
+      - "8081:80"
+    networks:
+      - etl_network
+
+networks:
+  etl_network:
+    external: true
+    name: proyecto_etl_default
